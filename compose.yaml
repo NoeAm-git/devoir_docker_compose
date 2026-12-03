@@ -35,10 +35,15 @@ services:
      - web_net
   adminer:
     image: adminer:4.8.1
+    depends_on:
+      db:
+        condition: service_healthy
   db:
     image: mariadb:11.4.4
+    environment:
+      - name=value
     volumes: 
-    
+
 
 networks:
   web_net:
