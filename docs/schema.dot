@@ -1,0 +1,27 @@
+digraph architecture {
+    rankdir=LR;
+    fontname="Helvetica";
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11, penwidth=2];
+    edge [fontname="Helvetica", fontsize=10, penwidth=2.5];
+
+    hote [label="Poste hote\nnavigateur / curl\nUbuntu", fillcolor="#f3f4f6", color="#374151"];
+
+    subgraph cluster_compose {
+        label="Docker Compose : projet portail-campus";
+        style="rounded,dashed"; color="#6b7280"; fontsize=12;
+
+        gateway [label="gateway\nNginx 1.27.3-alpine\nport 80 interne\nproxy/default.conf :ro", fillcolor="#fff3cd", color="#b8860b"];
+        webA [label="web-a\nportail-campus:1.0\nport 80", fillcolor="#dbeafe", color="#1d4ed8"];
+        webB [label="web-b\nportail-campus:1.0\nport 80", fillcolor="#dbeafe", color="#1d4ed8"];
+        adminer [label="adminer\nAdminer 4.8.1\nport 8080", fillcolor="#ffedd5", color="#c2410c"];
+        db [label="db\nMariaDB 11.4.4\nport 3306", fillcolor="#dcfce7", color="#15803d"];
+        vol [label="volume db_data\n/var/lib/mysql", shape=cylinder, fillcolor="#dcfce7", color="#15803d"];
+    }
+
+    hote -> gateway [label="127.0.0.1:8080 vers 80\nseul port publie", color="#111827", fontcolor="#111827"];
+    gateway -> webA [label="web_net\nlocalhost/ (alternance)", color="#1d4ed8", fontcolor="#1d4ed8"];
+    gateway -> webB [label="web_net\nlocalhost/ (alternance)", color="#1d4ed8", fontcolor="#1d4ed8"];
+    gateway -> adminer [label="admin_net\ndb.localhost", color="#c2410c", fontcolor="#c2410c"];
+    adminer -> db [label="data_net\nSQL, serveur db", color="#15803d", fontcolor="#15803d"];
+    db -> vol [style=dashed, arrowhead=none, color="#15803d"];
+}
