@@ -1,4 +1,5 @@
 name: portail-campus
+version: 1.0
 
 services:
   gateway:
@@ -14,6 +15,30 @@ services:
       - web-a
       - web-b
       - adminer
+
+  web-a:
+    image: portail-campus:1.0
+    build: 
+      context: ./portail
+      dockerfile: Dockerfile
+    hostname: web-a
+    networks:
+     - web_net
+
+  web-b:
+    image: portail-campus:1.0
+    build: 
+      context: ./portail
+      dockerfile: Dockerfile
+    hostname: web-b
+    networks:
+     - web_net
+  adminer:
+    image: adminer:4.8.1
+  db:
+    image: mariadb:11.4.4
+    volumes: 
+    
 
 networks:
   web_net:
