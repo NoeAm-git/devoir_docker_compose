@@ -1,0 +1,11 @@
+name: portail-campus
+
+services:
+
+networks:
+  web_net:
+  admin_net:
+  data_net:
+
+volumes:
+  db_data:
