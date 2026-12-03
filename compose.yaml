@@ -1,6 +1,19 @@
 name: portail-campus
 
 services:
+  gateway:
+    image: nginx:1.27.3-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - web_net
+      - admin_net
+    depends_on:
+      - web-a
+      - web-b
+      - adminer
 
 networks:
   web_net:
