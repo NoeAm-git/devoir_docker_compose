@@ -41,9 +41,20 @@ services:
   db:
     image: mariadb:11.4.4
     environment:
-      - name=value
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Définir MARIADB_ROOT_PASSWORD dans .env}
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-campus}
+      MARIADB_USER: ${MARIADB_USER:?Définir MARIADB_USER dans .env}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Définir MARIADB_PASSWORD dans .env}
     volumes: 
-
+      - db_data:/var/lib/mysql
+    networks:
+    - data_net
+    healthcheck:
+    test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+    start_period: 30s
 
 networks:
   web_net:
