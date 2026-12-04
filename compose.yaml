@@ -1,5 +1,4 @@
 name: portail-campus
-version: "1.0"
 
 services:
   gateway:
@@ -27,14 +26,14 @@ services:
 
   web-b:
     image: portail-campus:1.0
-    build: 
-      context: ./portail
-      dockerfile: Dockerfile
     hostname: web-b
     networks:
      - web_net
   adminer:
     image: adminer:4.8.1
+    networks:
+      - admin_net
+      - data_net
     depends_on:
       db:
         condition: service_healthy
@@ -50,11 +49,11 @@ services:
     networks:
     - data_net
     healthcheck:
-    test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-    interval: 10s
-    timeout: 5s
-    retries: 10
-    start_period: 30s
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
 networks:
   web_net:
