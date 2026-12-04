@@ -11,7 +11,7 @@ Portail web du campus accessible même si l'un des deux serveurs web s'arrête, 
 Cinq services : `gateway` (Nginx, reverse proxy), `web-a` et `web-b` (même image `portail-campus:1.0`), `adminer`, `db` (MariaDB, volume `db_data`).
 
 2. Schéma d'architecture
-[alt text](image-1.png)
+[Voici l'architecture](docs/schema-architecture.png)
 
 ## 3. Démarrage (depuis un clone)
 ```bash
